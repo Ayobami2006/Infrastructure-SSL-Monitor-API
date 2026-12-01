@@ -1,0 +1,21 @@
+services:
+  inframonitor-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: inframonitor-api
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - Swagger__Enabled=true
+      - Monitor__IntervalMinutes=5
+      - Monitor__TimeoutSeconds=15
+      - Monitor__MaxConcurrency=5
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/inframonitor.db
+    volumes:
+      - inframonitor_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  inframonitor_data:

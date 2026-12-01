@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: inframonitor-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: Swagger__Enabled
+        value: "true"
+      - key: Monitor__IntervalMinutes
+        value: "5"
+      - key: Monitor__TimeoutSeconds
+        value: "15"
+      - key: ConnectionStrings__DefaultConnection
+        value: "Data Source=/app/data/inframonitor.db"

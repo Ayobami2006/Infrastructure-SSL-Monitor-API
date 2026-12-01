@@ -1,0 +1,49 @@
+@InfraMonitorApi_HostAddress = http://localhost:5258
+
+### API Discovery
+GET {{InfraMonitorApi_HostAddress}}/
+Accept: application/json
+
+### Health Check
+GET {{InfraMonitorApi_HostAddress}}/health
+
+### List all monitored targets
+GET {{InfraMonitorApi_HostAddress}}/api/targets
+Accept: application/json
+
+### Add a new target (triggers immediate check by default)
+POST {{InfraMonitorApi_HostAddress}}/api/targets
+Content-Type: application/json
+
+{
+  "name": "Google",
+  "url": "https://google.com"
+}
+
+### Add another target
+POST {{InfraMonitorApi_HostAddress}}/api/targets
+Content-Type: application/json
+
+{
+  "name": "GitHub",
+  "url": "https://github.com"
+}
+
+### Get target by ID
+GET {{InfraMonitorApi_HostAddress}}/api/targets/1
+Accept: application/json
+
+### Get target ping & SSL history
+GET {{InfraMonitorApi_HostAddress}}/api/targets/1/history?limit=25
+Accept: application/json
+
+### Trigger immediate ping for a specific target
+POST {{InfraMonitorApi_HostAddress}}/api/targets/1/ping
+Accept: application/json
+
+### Trigger immediate sweep across all targets
+POST {{InfraMonitorApi_HostAddress}}/api/targets/ping-all
+Accept: application/json
+
+### Delete target by ID
+DELETE {{InfraMonitorApi_HostAddress}}/api/targets/1
