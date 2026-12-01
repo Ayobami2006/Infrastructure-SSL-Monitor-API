@@ -97,7 +97,7 @@ The API will be available at `http://localhost:8080/swagger` with SQLite data pe
 
 ### Web-App UI
 Monitor Dashboard
-![Monitor Dashboard](Images\dashboard.png)
+![Monitor Dashboard](./Images/dashboard.png)
 
 Swagger UI
-![swagger](Images\swagger.png)
+![swagger](./Images/swagger.png)
