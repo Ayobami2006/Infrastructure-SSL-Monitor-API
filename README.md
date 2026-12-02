@@ -1,6 +1,14 @@
 # InfraMonitorApi — Infrastructure & SSL Monitor API
 
-An enterprise-style **C# / .NET 10 ASP.NET Core Minimal API** and background monitoring service that tracks server uptime, HTTP response latency, and TLS/SSL certificate expiration dates for target URLs — complete with SQLite persistence (EF Core), Swagger UI, Docker containerization, Render/Railway deployment blueprints, automated integration tests, and a zero-dependency Netlify dashboard.
+An enterprise-style **C# / .NET 10 ASP.NET Core Minimal API** and background monitoring service that tracks server uptime, HTTP response latency, and TLS/SSL certificate expiration dates for target URLs — complete with SQLite persistence (EF Core), Swagger UI, Docker containerization, automated integration tests, and a zero-dependency Netlify dashboard.
+
+## Live Demo
+
+- **Monitoring Dashboard:** https://inframonitor-ui.netlify.app
+- **Swagger UI (API Docs):** https://inframonitor-api.onrender.com/swagger
+- **Health Check:** https://inframonitor-api.onrender.com/health
+
+> *Note: The backend runs on Render's free tier, so the first request after 15 minutes of inactivity may take ~30–50 seconds to cold-start.*
 
 ---
 
@@ -53,7 +61,7 @@ dotnet test tests/InfraMonitorApi.Tests/InfraMonitorApi.Tests.csproj
 ```
 
 ### Preview the Dashboard Locally
-Open `frontend/index.html` directly in your browser (or serve `frontend/` via `npx serve frontend` / VS Code Live Server). It defaults to `http://localhost:5258`, and you can switch API URLs directly in the top bar.
+Open `frontend/index.html` directly in your browser (or serve `frontend/` via `npx serve frontend` / VS Code Live Server). Enter `http://localhost:5258` in the top **API** bar and click **Connect** to point it to your local instance.
 
 ---
 
@@ -74,30 +82,10 @@ All settings can be overridden via `appsettings.json` or environment variables (
 
 ---
 
-## Containerization & Cloud Deployment
+## Web-App UI
 
-### Docker / Docker Compose
-```bash
-docker compose up --build
-```
-The API will be available at `http://localhost:8080/swagger` with SQLite data persisted in the `inframonitor_data` volume.
-
-### Deploy Backend to Render or Railway
-1. Push this repository to GitHub.
-2. **Render**: Create a new **Blueprint** (uses `render.yaml`) or **Web Service** -> Docker runtime -> Render builds the `.NET 10` `Dockerfile` automatically and injects `PORT` (which `Program.cs` binds automatically).
-3. **Railway**: Create a new project from the GitHub repo -> Railway detects `Dockerfile`, builds the image, and injects `PORT`.
-4. *(Optional)* Attach a persistent disk/volume mounted at `/app/data` to keep SQLite history across redeploys.
-
-### Deploy Dashboard to Netlify
-1. In Netlify, create a new site from the same GitHub repository (or drag-and-drop the `frontend/` folder).
-2. Set **Base directory** to `frontend` and **Publish directory** to `.` (already configured in `frontend/netlify.toml`).
-3. Update `DEFAULT_API_BASE_URL` in `frontend/app.js` to your live Render/Railway URL (or connect dynamically via `?api=https://your-api.onrender.com`).
-4. *(Recommended)* Set `Cors__AllowedOrigins__0=https://your-site.netlify.app` on your Render/Railway service.
-
-
-### Web-App UI
-Monitor Dashboard
+**Monitor Dashboard**
 ![Monitor Dashboard](./Images/dashboard.png)
 
-Swagger UI
+**Swagger UI**
 ![swagger](./Images/swagger.png)
