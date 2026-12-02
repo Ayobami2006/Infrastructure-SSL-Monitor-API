@@ -1,6 +1,6 @@
-// Configure this URL to your deployed Render / Railway API before deploying to Netlify,
-// or override it at runtime via the top bar or ?api=https://your-api.onrender.com
-const DEFAULT_API_BASE_URL = "http://localhost:5258";
+// Configure this URL to your deployed Render / Railway API before deploying to Netlify
+// const DEFAULT_API_BASE_URL = "http://localhost:5258";
+const DEFAULT_API_BASE_URL = "https://inframonitor-api.onrender.com";
 const STORAGE_KEY = "inframonitor.apiBaseUrl";
 
 const elements = {
